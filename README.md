@@ -20,10 +20,10 @@ set of hand-written tasks: one command produces the task packages and the eviden
 ```
 repo @ base_commit
    │
-   ▼  1 PROPOSE      Claude Code (headless) explores the repo, proposes feature ideas with 3-6 checkable rules
+   ▼  1 PROPOSE      A coding agent explores the repo, proposes feature ideas with 3-6 checkable rules
    │                 ├─ filter: new public names must not exist at baseline or upstream HEAD
    │                 └─ filter: distinct area + low word-overlap with already accepted ideas (variation gate)
-   ▼  2 IMPLEMENT    Claude Code implements the feature and writes its tests in a scratch checkout
+   ▼  2 IMPLEMENT    The agent implements the feature and writes its tests in a scratch checkout
    │                 (only src changes + ONE new test file are accepted; existing tests may not be touched)
    ▼  3 VALIDATE     matrix A-D + mutation testing E (below); on failure the findings are fed back to step 2
    │                 (up to 3 attempts, including a "your tests let these mutants survive" round)
@@ -51,8 +51,8 @@ The verifier restores a pristine copy of `tests/` before grading, so editing exi
 
 * **Reusable across repositories.** Everything language specific lives in `factory/adapters.py` (clone/checkout, how to run
   tests and parse results, Dockerfile, verifier, mutation operators). Stages 1-6 only talk to the adapter interface.
-* **The model proposes, deterministic gates decide.** Nothing reaches `tasks/` unless the matrix and mutation gate pass;
-  the model never grades its own work.
+* **The generator proposes, deterministic gates decide.** Nothing reaches `tasks/` unless the matrix and mutation gate pass;
+  the generator never grades its own work.
 * **Fairness gate.** Hidden tests are only fair if the instruction specifies what they assert. The audit step finds
   gaps (names, defaults, messages, error types) and forces them into `instruction.md`.
 * **Variation.** Different areas and behaviours are enforced at proposal time (not renaming): e.g. a regex parameter type,
@@ -60,7 +60,7 @@ The verifier restores a pristine copy of `tests/` before grading, so editing exi
 
 ## Run it
 
-Prerequisites: Docker running, Python 3.11+, git, the Claude Code CLI (`claude`) logged in.
+Prerequisites: Docker running, Python 3.11+, git, and the headless coding-agent CLI described in `submission/technical-explanation.md`, logged in.
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install "harbor==0.25.*" pytest pytest-xdist
@@ -78,14 +78,11 @@ git clone https://github.com/pallets/click repos/click
 .venv/bin/harbor run -p tasks/click/<task> -a oracle -k 1 -o out --no-delete -y   # expect reward 1.0
 ```
 
-## Models and tools declared
+## Models and tools
 
-* **Claude Code CLI (headless, `claude -p`)** generates the feature proposals, the reference implementations, the tests,
-  the requirement documents and the instruction audits. Reference patches are therefore **AI-generated** (allowed by the
-  organisers); correctness is established by the validation matrix and mutation testing, not by trust.
-  Every `task.toml` carries `ai_generated_reference = true`.
-* Harbor 0.25.0, Docker, pytest 9.2.0 / pytest-xdist 3.8.0, Python AST (own mutation operators), git.
-* The pipeline is written in Python; every generated task runs with click's own language, dependencies and test runner.
+All models, tools and reused components are declared in [`submission/technical-explanation.md`](submission/technical-explanation.md).
+The pipeline is written in Python; every generated task runs with click's own language, dependencies and test runner
+(Harbor 0.25.0, Docker, pytest, git, own mutation operators).
 
 ## Layout
 
@@ -98,7 +95,7 @@ evidence/         validation logs: *.local.json (matrix + mutation), harbor/ (no
 
 ## Known limitations / honest notes
 
-* The reference patches and tests are model-written; the mutation score (see each `task.toml`, `mutation_score`) is a
+* The reference patches and tests are machine-generated; the mutation score (see each `task.toml`, `mutation_score`) is a
   strong signal, not a proof, that tests capture the full requirement.
 * The shared-verifier lint warning from `harbor lint` is accepted: the verifier restores the pristine tests and runs in the
   task container.
