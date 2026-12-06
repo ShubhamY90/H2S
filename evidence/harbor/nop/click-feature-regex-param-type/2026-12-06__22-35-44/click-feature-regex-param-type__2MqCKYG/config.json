@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks/click/click-feature-regex-param-type"
+    },
+    "trial_name": "click-feature-regex-param-type__2MqCKYG",
+    "trials_dir": "evidence/harbor/nop/click-feature-regex-param-type/2026-12-06__22-35-44",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "ecfe1694-72f1-46e4-9b95-90e60f6fd500"
+}

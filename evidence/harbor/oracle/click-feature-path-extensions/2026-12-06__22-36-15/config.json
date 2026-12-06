@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "evidence/harbor/oracle/click-feature-path-extensions",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/click/click-feature-path-extensions"
+        }
+    ]
+}

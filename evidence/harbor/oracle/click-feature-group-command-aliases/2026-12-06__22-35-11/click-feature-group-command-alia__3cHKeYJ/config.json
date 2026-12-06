@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/click/click-feature-group-command-aliases"
+    },
+    "trial_name": "click-feature-group-command-alia__3cHKeYJ",
+    "trials_dir": "evidence/harbor/oracle/click-feature-group-command-aliases/2026-12-06__22-35-11",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "888f77ff-5bcb-4e84-b061-f509daf4db96"
+}

@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "evidence/harbor/nop/click-feature-option-mutually-exclusive",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks/click/click-feature-option-mutually-exclusive"
+        }
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-06__22-34-03",
+    "jobs_dir": "evidence/harbor/oracle/click-feature-format-table",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/click/click-feature-format-table"
+        }
+    ]
+}

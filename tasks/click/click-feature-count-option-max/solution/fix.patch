@@ -1,0 +1,75 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..0d19f81 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2926,6 +2926,9 @@ class Option(Parameter):
+                      in how it works but supports arbitrary number of
+                      arguments.
+     :param count: this flag makes an option increment an integer.
++    :param max_count: the maximum number of repetitions of a ``count``
++        option. Exceeding it is a usage error unless ``clamp_count`` is set.
++    :param clamp_count: cap the value at ``max_count`` instead of failing.
+     :param allow_from_autoenv: if this is enabled then the value of this
+                                parameter will be pulled from an environment
+                                variable in case a prefix is defined on the
+@@ -2975,6 +2978,8 @@ class Option(Parameter):
+     default: t.Any | t.Callable[[], t.Any] | None
+ 
+     count: bool
++    max_count: int | None
++    clamp_count: bool
+     allow_from_autoenv: bool
+     show_default: bool | str | None
+     show_choices: bool
+@@ -2992,6 +2997,8 @@ class Option(Parameter):
+         flag_value: t.Any = UNSET,
+         multiple: bool = False,
+         count: bool = False,
++        max_count: int | None = None,
++        clamp_count: bool = False,
+         allow_from_autoenv: bool = True,
+         type: types.ParamType[t.Any] | t.Any | None = None,
+         help: str | None = None,
+@@ -3046,6 +3053,8 @@ class Option(Parameter):
+         # without reintroducing parallel "was it explicit?" tracking.
+         self.flag_value = flag_value
+         self.count = count
++        self.max_count = max_count
++        self.clamp_count = clamp_count
+         if count and self.default is UNSET:
+             self.default = 0
+ 
+@@ -3191,6 +3200,11 @@ class Option(Parameter):
+             raise TypeError("Secondary flag is not valid for non-boolean flag.")
+         if self.is_bool_flag and self.hide_input and self.prompt is not None:
+             raise TypeError("'prompt' with 'hide_input' is not valid for boolean flag.")
++        if self.max_count is not None:
++            if not self.count:
++                raise TypeError("'max_count' is only valid with 'count'.")
++            if self.max_count < 1:
++                raise ValueError("'max_count' must be at least 1.")
+         if self.count:
+             if self.multiple:
+                 raise TypeError("'count' is not valid with 'multiple'.")
+@@ -3691,6 +3705,21 @@ class Option(Parameter):
+ 
+             return value
+ 
++        if (
++            self.max_count is not None
++            and isinstance(value, int)
++            and not isinstance(value, bool)
++            and value > self.max_count
++        ):
++            if not self.clamp_count:
++                raise UsageError(
++                    f"Option {self.opts[0]!r} can be given at most"
++                    f" {self.max_count} times (maximum: {self.max_count}).",
++                    ctx=ctx,
++                )
++
++            value = self.max_count
++
+         # in the normal case, rely on Parameter.process_value
+         return super().process_value(ctx, value)
+ 

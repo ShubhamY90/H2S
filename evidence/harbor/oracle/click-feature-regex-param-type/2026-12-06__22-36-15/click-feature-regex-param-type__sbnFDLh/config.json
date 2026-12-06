@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/click/click-feature-regex-param-type"
+    },
+    "trial_name": "click-feature-regex-param-type__sbnFDLh",
+    "trials_dir": "evidence/harbor/oracle/click-feature-regex-param-type/2026-12-06__22-36-15",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "4341d861-bb09-4d8f-b8cc-a7e135959d1e"
+}

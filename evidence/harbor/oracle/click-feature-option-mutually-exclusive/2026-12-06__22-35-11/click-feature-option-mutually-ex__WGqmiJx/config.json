@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/click/click-feature-option-mutually-exclusive"
+    },
+    "trial_name": "click-feature-option-mutually-ex__WGqmiJx",
+    "trials_dir": "evidence/harbor/oracle/click-feature-option-mutually-exclusive/2026-12-06__22-35-11",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "be745588-374a-4737-b4ef-1c1e2cf59c6c"
+}

@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "evidence/harbor/oracle/click-feature-help-command-decorator",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/click/click-feature-help-command-decorator"
+        }
+    ]
+}

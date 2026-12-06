@@ -1,0 +1,60 @@
+{
+ "reward": 0.0,
+ "f2p_total": 12,
+ "f2p_failed": [
+  "tests/test_feature_count_option_max.py::test_clamp",
+  "tests/test_feature_count_option_max.py::test_clamp_not_applied_below_limit",
+  "tests/test_feature_count_option_max.py::test_default_unchanged",
+  "tests/test_feature_count_option_max.py::test_exceeding_limit_fails[args0]",
+  "tests/test_feature_count_option_max.py::test_exceeding_limit_fails[args1]",
+  "tests/test_feature_count_option_max.py::test_max_count_below_one[-1]",
+  "tests/test_feature_count_option_max.py::test_max_count_below_one[0]",
+  "tests/test_feature_count_option_max.py::test_max_count_on_non_count_option",
+  "tests/test_feature_count_option_max.py::test_max_count_one_boundary",
+  "tests/test_feature_count_option_max.py::test_within_limit[args0-0]"
+ ],
+ "p2p_total": 2433,
+ "p2p_failed_count": 0,
+ "p2p_failed": [],
+ "pytest_exit": 1
+}
+ue11-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value10-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value14-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value11-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value14-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value12-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value15-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value15-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value13-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value16-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value17-bg]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[38:2:255:0:0mx y\x1b[0m-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[?25lx y\x1b[?25h-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[0 qx y-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[x\x1b[3~y-xy]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[<0;1;1Mx y\x1b[<0;1;1m-x y]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value16-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value17-fg]
+PASSED tests/test_utils/test_style.py::test_unstyle_exception_message
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[38:5:200mx y\x1b[0m-x y]
+SKIPPED [16] tests/test_termui.py:387: Tests user-input using the msvcrt module.
+SKIPPED [1] tests/test_testing.py:628: Windows-only test
+SKIPPED [3] tests/test_termui.py:397: Tests special character inputs using the msvcrt module.
+SKIPPED [2] tests/test_termui.py:412: Tests user-input using the msvcrt module.
+SKIPPED [2] tests/test_termui.py:569: Windows-specific editor paths
+XFAIL tests/test_chain.py::test_group_chaining
+FAILED tests/test_feature_count_option_max.py::test_within_limit[args0-0] - T...
+FAILED tests/test_feature_count_option_max.py::test_within_limit[args1-1] - T...
+FAILED tests/test_feature_count_option_max.py::test_within_limit[args2-3] - T...
+FAILED tests/test_feature_count_option_max.py::test_exceeding_limit_fails[args0]
+FAILED tests/test_feature_count_option_max.py::test_exceeding_limit_fails[args1]
+FAILED tests/test_feature_count_option_max.py::test_clamp - TypeError: Parame...
+FAILED tests/test_feature_count_option_max.py::test_clamp_not_applied_below_limit
+FAILED tests/test_feature_count_option_max.py::test_default_unchanged - Attri...
+FAILED tests/test_feature_count_option_max.py::test_max_count_on_non_count_option
+FAILED tests/test_feature_count_option_max.py::test_max_count_below_one[0] - ...
+FAILED tests/test_feature_count_option_max.py::test_max_count_below_one[-1]
+FAILED tests/test_feature_count_option_max.py::test_max_count_one_boundary - ...
+12 failed, 2434 passed, 24 skipped, 1 xfailed in 15.28s
+

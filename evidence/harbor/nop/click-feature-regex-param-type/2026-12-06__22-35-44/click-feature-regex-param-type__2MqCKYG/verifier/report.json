@@ -1,0 +1,20 @@
+{
+ "reward": 0.0,
+ "f2p_total": 10,
+ "f2p_failed": [
+  "tests/test_feature_regex_param_type.py::test_class_alias",
+  "tests/test_feature_regex_param_type.py::test_convert_type_untouched",
+  "tests/test_feature_regex_param_type.py::test_default_returns_string",
+  "tests/test_feature_regex_param_type.py::test_failure_message_mentions_pattern",
+  "tests/test_feature_regex_param_type.py::test_flags_honoured",
+  "tests/test_feature_regex_param_type.py::test_fullmatch_not_search",
+  "tests/test_feature_regex_param_type.py::test_groups_result",
+  "tests/test_feature_regex_param_type.py::test_invalid_result_raises",
+  "tests/test_feature_regex_param_type.py::test_match_result",
+  "tests/test_feature_regex_param_type.py::test_option_integration_and_metavar"
+ ],
+ "p2p_total": 2433,
+ "p2p_failed_count": 0,
+ "p2p_failed": [],
+ "pytest_exit": 1
+}

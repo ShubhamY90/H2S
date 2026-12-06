@@ -1,0 +1,61 @@
+{
+ "id": "click-feature-path-extensions",
+ "repo": "click",
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "checks": {
+  "A_baseline_regressions_pass": {
+   "pass": true,
+   "f2p_unexpected": [],
+   "p2p_unexpected": [],
+   "f2p_expected": "fail"
+  },
+  "B_new_tests_fail_on_baseline": {
+   "pass": true,
+   "f2p_unexpected": [],
+   "p2p_unexpected": [],
+   "f2p_expected": "fail"
+  },
+  "C_reference_makes_all_pass": {
+   "pass": true,
+   "f2p_unexpected": [],
+   "p2p_unexpected": [],
+   "f2p_expected": "pass"
+  },
+  "C2_deterministic_rerun": {
+   "pass": true
+  },
+  "D_removing_feature_fails_again": {
+   "pass": true,
+   "f2p_unexpected": [],
+   "p2p_unexpected": [],
+   "f2p_expected": "fail"
+  }
+ },
+ "problems": [],
+ "mutation": {
+  "mutants": 27,
+  "killed": 24,
+  "score": 0.889,
+  "survivors": [
+   {
+    "file": "src/click/types.py",
+    "line": 1176,
+    "op": "const:-1"
+   },
+   {
+    "file": "src/click/types.py",
+    "line": 1182,
+    "op": "return:none"
+   },
+   {
+    "file": "src/click/types.py",
+    "line": 1176,
+    "op": "cmp:>->>="
+   }
+  ]
+ },
+ "valid": true,
+ "f2p": 10,
+ "p2p_count": 2433,
+ "validated_at": "2026-12-06T22:19:53"
+}

@@ -1,0 +1,20 @@
+{
+ "reward": 0.0,
+ "f2p_total": 10,
+ "f2p_failed": [
+  "tests/test_feature_group_command_aliases.py::test_alias_collides_with_alias_and_name_with_alias",
+  "tests/test_feature_group_command_aliases.py::test_alias_collides_with_command_name",
+  "tests/test_feature_group_command_aliases.py::test_aliases_attribute",
+  "tests/test_feature_group_command_aliases.py::test_chain_mode_alias",
+  "tests/test_feature_group_command_aliases.py::test_duplicate_alias_within_command",
+  "tests/test_feature_group_command_aliases.py::test_get_command_resolves_aliases",
+  "tests/test_feature_group_command_aliases.py::test_help_shows_aliases",
+  "tests/test_feature_group_command_aliases.py::test_invoke_by_alias_reports_typed_name",
+  "tests/test_feature_group_command_aliases.py::test_list_commands_primary_only",
+  "tests/test_feature_group_command_aliases.py::test_no_aliases_unchanged"
+ ],
+ "p2p_total": 2433,
+ "p2p_failed_count": 0,
+ "p2p_failed": [],
+ "pytest_exit": 1
+}

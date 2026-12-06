@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/click/click-feature-path-extensions"
+    },
+    "trial_name": "click-feature-path-extensions__dEXVnYM",
+    "trials_dir": "evidence/harbor/oracle/click-feature-path-extensions/2026-12-06__22-36-15",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "2dddece5-a555-4851-b357-2039e49e9836"
+}

@@ -1,0 +1,58 @@
+{
+ "reward": 0.0,
+ "f2p_total": 9,
+ "f2p_failed": [
+  "tests/test_feature_option_mutually_exclusive.py::test_conflict_fails_with_usage_error",
+  "tests/test_feature_option_mutually_exclusive.py::test_default_map_does_not_count",
+  "tests/test_feature_option_mutually_exclusive.py::test_defaults_do_not_count",
+  "tests/test_feature_option_mutually_exclusive.py::test_environment_does_not_count",
+  "tests/test_feature_option_mutually_exclusive.py::test_multiple_conflicts_and_default_attribute",
+  "tests/test_feature_option_mutually_exclusive.py::test_single_option_ok",
+  "tests/test_feature_option_mutually_exclusive.py::test_symmetric_declared_on_one_side",
+  "tests/test_feature_option_mutually_exclusive.py::test_to_info_dict_and_help_unchanged",
+  "tests/test_feature_option_mutually_exclusive.py::test_unknown_name_raises_on_invocation"
+ ],
+ "p2p_total": 2433,
+ "p2p_failed_count": 0,
+ "p2p_failed": [],
+ "pytest_exit": 1
+}
+alue10-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value12-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value12-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value11-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value11-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value14-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value14-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value15-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value13-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value13-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value16-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value16-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value15-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value17-fg]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[38:2:255:0:0mx y\x1b[0m-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_exception_message
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value17-bg]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[?25lx y\x1b[?25h-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[x\x1b[3~y-xy]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[38:5:200mx y\x1b[0m-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[0 qx y-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[<0;1;1Mx y\x1b[<0;1;1m-x y]
+SKIPPED [16] tests/test_termui.py:387: Tests user-input using the msvcrt module.
+SKIPPED [1] tests/test_testing.py:628: Windows-only test
+SKIPPED [3] tests/test_termui.py:397: Tests special character inputs using the msvcrt module.
+SKIPPED [2] tests/test_termui.py:412: Tests user-input using the msvcrt module.
+SKIPPED [2] tests/test_termui.py:569: Windows-specific editor paths
+XFAIL tests/test_chain.py::test_group_chaining
+FAILED tests/test_feature_option_mutually_exclusive.py::test_conflict_fails_with_usage_error
+FAILED tests/test_feature_option_mutually_exclusive.py::test_single_option_ok
+FAILED tests/test_feature_option_mutually_exclusive.py::test_symmetric_declared_on_one_side
+FAILED tests/test_feature_option_mutually_exclusive.py::test_environment_does_not_count
+FAILED tests/test_feature_option_mutually_exclusive.py::test_defaults_do_not_count
+FAILED tests/test_feature_option_mutually_exclusive.py::test_default_map_does_not_count
+FAILED tests/test_feature_option_mutually_exclusive.py::test_unknown_name_raises_on_invocation
+FAILED tests/test_feature_option_mutually_exclusive.py::test_to_info_dict_and_help_unchanged
+FAILED tests/test_feature_option_mutually_exclusive.py::test_multiple_conflicts_and_default_attribute
+9 failed, 2434 passed, 24 skipped, 1 xfailed in 16.95s
+

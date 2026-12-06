@@ -1,0 +1,12 @@
+[
+ "tests/test_feature_format_table.py::test_align_right_center_left",
+ "tests/test_feature_format_table.py::test_ansi_ignored_in_width",
+ "tests/test_feature_format_table.py::test_basic_widths",
+ "tests/test_feature_format_table.py::test_center_odd_padding_extra_on_right",
+ "tests/test_feature_format_table.py::test_echo_table",
+ "tests/test_feature_format_table.py::test_empty_and_trailing_whitespace",
+ "tests/test_feature_format_table.py::test_headers_and_separator",
+ "tests/test_feature_format_table.py::test_invalid_align",
+ "tests/test_feature_format_table.py::test_mismatched_rows_raise",
+ "tests/test_feature_format_table.py::test_wide_text"
+]

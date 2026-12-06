@@ -1,0 +1,128 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..2605ad7 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -43,7 +43,9 @@ from .globals import get_current_context as get_current_context
+ from .termui import clear as clear
+ from .termui import confirm as confirm
+ from .termui import echo_via_pager as echo_via_pager
++from .termui import echo_table as echo_table
+ from .termui import edit as edit
++from .termui import format_table as format_table
+ from .termui import get_pager_file as get_pager_file
+ from .termui import getchar as getchar
+ from .termui import launch as launch
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..aee593e 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -777,6 +777,109 @@ def unstyle(text: str) -> str:
+     return strip_ansi(text)
+ 
+ 
++def _display_width(text: str) -> int:
++    """Number of terminal columns used by ``text``, ignoring ANSI styles
++    and counting wide East Asian characters as two columns.
++    """
++    # Imported lazily to keep ``import click`` light.
++    import unicodedata
++
++    return sum(
++        2 if unicodedata.east_asian_width(c) in ("W", "F") else 1
++        for c in unstyle(text)
++    )
++
++
++def format_table(
++    rows: cabc.Iterable[cabc.Sequence[t.Any]],
++    headers: cabc.Sequence[t.Any] | None = None,
++    align: cabc.Sequence[str] | None = None,
++) -> str:
++    """Format rows as a plain-text table with aligned columns. Columns
++    are as wide as their widest cell and separated by two spaces. ANSI
++    styles are ignored when measuring and wide characters count as two
++    columns.
++
++    :param rows: a sequence of rows, each a sequence of cells. Cells
++        are converted to strings.
++    :param headers: optional header cells. If given, a header row and a
++        dashed separator row are added.
++    :param align: optional list with ``'l'``, ``'r'`` or ``'c'`` for
++        each column. Defaults to left.
++    :raises ValueError: if rows differ in length or ``align`` contains
++        an invalid value.
++
++    .. versionadded:: 8.6
++    """
++    table = [[str(cell) for cell in row] for row in rows]
++
++    if headers is not None:
++        table.insert(0, [str(cell) for cell in headers])
++
++    aligns = [] if align is None else list(align)
++
++    for a in aligns:
++        if a not in ("l", "r", "c"):
++            raise ValueError(f"Invalid alignment {a!r}, expected 'l', 'r' or 'c'.")
++
++    if not table:
++        return ""
++
++    ncols = len(table[0])
++
++    if any(len(row) != ncols for row in table):
++        raise ValueError("All rows must have the same number of columns.")
++
++    # Missing entries default to left.
++    aligns += ["l"] * (ncols - len(aligns))
++    widths = [max(_display_width(row[i]) for row in table) for i in range(ncols)]
++
++    if headers is not None:
++        table.insert(1, ["-" * w for w in widths])
++
++    lines = []
++
++    for row in table:
++        cells = []
++
++        for cell, width, a in zip(row, widths, aligns):
++            pad = width - _display_width(cell)
++
++            if a == "r":
++                cells.append(" " * pad + cell)
++            elif a == "c":
++                cells.append(" " * (pad // 2) + cell + " " * (pad - pad // 2))
++            else:
++                cells.append(cell + " " * pad)
++
++        lines.append("  ".join(cells).rstrip())
++
++    return "\n".join(lines)
++
++
++def echo_table(
++    rows: cabc.Iterable[cabc.Sequence[t.Any]],
++    headers: cabc.Sequence[t.Any] | None = None,
++    align: cabc.Sequence[str] | None = None,
++    file: t.IO[t.Any] | None = None,
++    err: bool = False,
++    color: bool | None = None,
++) -> None:
++    """Print a table created by :func:`format_table`. Nothing is
++    printed for an empty table.
++
++    :param file: the file to write to, defaults to stdout.
++    :param err: write to stderr instead of stdout.
++    :param color: force or disable ANSI styles, see :func:`echo`.
++
++    .. versionadded:: 8.6
++    """
++    text = format_table(rows, headers=headers, align=align)
++
++    if text:
++        echo(text, file=file, err=err, color=color)
++
++
+ def secho(
+     message: t.Any | None = None,
+     file: t.IO[t.AnyStr] | None = None,

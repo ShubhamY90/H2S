@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks/click/click-feature-group-command-aliases"
+    },
+    "trial_name": "click-feature-group-command-alia__Zfk7t7P",
+    "trials_dir": "evidence/harbor/nop/click-feature-group-command-aliases/2026-12-06__22-34-37",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "6155dc8c-2a8b-456d-b96c-0295da84b6d9"
+}

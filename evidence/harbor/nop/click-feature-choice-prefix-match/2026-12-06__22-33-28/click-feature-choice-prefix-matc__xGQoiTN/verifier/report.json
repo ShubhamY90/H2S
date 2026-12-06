@@ -1,0 +1,20 @@
+{
+ "reward": 0.0,
+ "f2p_total": 10,
+ "f2p_failed": [
+  "tests/test_feature_choice_prefix_match.py::test_ambiguous_prefix_fails_listing_candidates",
+  "tests/test_feature_choice_prefix_match.py::test_case_insensitive_prefix_returns_original_case",
+  "tests/test_feature_choice_prefix_match.py::test_case_sensitive_prefix_does_not_ignore_case",
+  "tests/test_feature_choice_prefix_match.py::test_default_disabled_keeps_old_behaviour",
+  "tests/test_feature_choice_prefix_match.py::test_enum_prefix",
+  "tests/test_feature_choice_prefix_match.py::test_exact_match_wins_over_longer_choice",
+  "tests/test_feature_choice_prefix_match.py::test_info_dict_includes_flag",
+  "tests/test_feature_choice_prefix_match.py::test_no_match_gives_invalid_choice_error",
+  "tests/test_feature_choice_prefix_match.py::test_option_integration",
+  "tests/test_feature_choice_prefix_match.py::test_prefix_converts_to_full_choice"
+ ],
+ "p2p_total": 2433,
+ "p2p_failed_count": 0,
+ "p2p_failed": [],
+ "pytest_exit": 1
+}

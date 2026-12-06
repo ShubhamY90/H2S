@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks/click/click-feature-path-extensions"
+    },
+    "trial_name": "click-feature-path-extensions__WgA5FvA",
+    "trials_dir": "evidence/harbor/nop/click-feature-path-extensions/2026-12-06__22-35-44",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "0805dc88-4a2c-416b-a178-87a0236c1a61"
+}

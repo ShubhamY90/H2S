@@ -1,0 +1,8 @@
+repos/
+work/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+# out of scope for Track 1 (bug-fix tasks)
+*bugfix*

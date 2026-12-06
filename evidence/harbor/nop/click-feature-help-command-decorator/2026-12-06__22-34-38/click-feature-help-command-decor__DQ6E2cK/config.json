@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks/click/click-feature-help-command-decorator"
+    },
+    "trial_name": "click-feature-help-command-decor__DQ6E2cK",
+    "trials_dir": "evidence/harbor/nop/click-feature-help-command-decorator/2026-12-06__22-34-38",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "3ccbfacd-f70f-4448-bca9-3b4094485825"
+}

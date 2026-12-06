@@ -1,0 +1,19 @@
+{
+ "reward": 0.0,
+ "f2p_total": 9,
+ "f2p_failed": [
+  "tests/test_feature_option_mutually_exclusive.py::test_conflict_fails_with_usage_error",
+  "tests/test_feature_option_mutually_exclusive.py::test_default_map_does_not_count",
+  "tests/test_feature_option_mutually_exclusive.py::test_defaults_do_not_count",
+  "tests/test_feature_option_mutually_exclusive.py::test_environment_does_not_count",
+  "tests/test_feature_option_mutually_exclusive.py::test_multiple_conflicts_and_default_attribute",
+  "tests/test_feature_option_mutually_exclusive.py::test_single_option_ok",
+  "tests/test_feature_option_mutually_exclusive.py::test_symmetric_declared_on_one_side",
+  "tests/test_feature_option_mutually_exclusive.py::test_to_info_dict_and_help_unchanged",
+  "tests/test_feature_option_mutually_exclusive.py::test_unknown_name_raises_on_invocation"
+ ],
+ "p2p_total": 2433,
+ "p2p_failed_count": 0,
+ "p2p_failed": [],
+ "pytest_exit": 1
+}

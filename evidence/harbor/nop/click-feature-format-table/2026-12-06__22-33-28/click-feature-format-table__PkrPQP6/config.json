@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks/click/click-feature-format-table"
+    },
+    "trial_name": "click-feature-format-table__PkrPQP6",
+    "trials_dir": "evidence/harbor/nop/click-feature-format-table/2026-12-06__22-33-28",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "dcf3e4b9-a88b-46ce-b597-513334ae807f"
+}

@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/click/click-feature-format-table"
+    },
+    "trial_name": "click-feature-format-table__QJPL2ne",
+    "trials_dir": "evidence/harbor/oracle/click-feature-format-table/2026-12-06__22-34-03",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "3092f951-6411-49b4-801f-0f951041341c"
+}

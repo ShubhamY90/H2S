@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/click/click-feature-help-command-decorator"
+    },
+    "trial_name": "click-feature-help-command-decor__sHSFfa4",
+    "trials_dir": "evidence/harbor/oracle/click-feature-help-command-decorator/2026-12-06__22-35-11",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "5e1ca2e0-1510-4585-b8e0-fcc0a870c12c"
+}

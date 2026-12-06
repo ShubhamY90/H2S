@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks/click/click-feature-count-option-max"
+    },
+    "trial_name": "click-feature-count-option-max__2KArv2P",
+    "trials_dir": "evidence/harbor/nop/click-feature-count-option-max/2026-12-06__22-33-28",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "717ab828-319f-4fb2-9d5a-feb2cf9a510c"
+}

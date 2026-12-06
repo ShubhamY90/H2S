@@ -1,0 +1,60 @@
+{
+ "reward": 0.0,
+ "f2p_total": 10,
+ "f2p_failed": [
+  "tests/test_feature_regex_param_type.py::test_class_alias",
+  "tests/test_feature_regex_param_type.py::test_convert_type_untouched",
+  "tests/test_feature_regex_param_type.py::test_default_returns_string",
+  "tests/test_feature_regex_param_type.py::test_failure_message_mentions_pattern",
+  "tests/test_feature_regex_param_type.py::test_flags_honoured",
+  "tests/test_feature_regex_param_type.py::test_fullmatch_not_search",
+  "tests/test_feature_regex_param_type.py::test_groups_result",
+  "tests/test_feature_regex_param_type.py::test_invalid_result_raises",
+  "tests/test_feature_regex_param_type.py::test_match_result",
+  "tests/test_feature_regex_param_type.py::test_option_integration_and_metavar"
+ ],
+ "p2p_total": 2433,
+ "p2p_failed_count": 0,
+ "p2p_failed": [],
+ "pytest_exit": 1
+}
+9-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value11-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value12-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value11-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value13-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value13-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value12-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value15-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value16-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value14-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value15-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value14-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value17-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value16-fg]
+PASSED tests/test_utils/test_style.py::test_unstyle_exception_message
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value17-bg]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[38:5:200mx y\x1b[0m-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[<0;1;1Mx y\x1b[<0;1;1m-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[0 qx y-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[?25lx y\x1b[?25h-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[38:2:255:0:0mx y\x1b[0m-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[x\x1b[3~y-xy]
+SKIPPED [16] tests/test_termui.py:387: Tests user-input using the msvcrt module.
+SKIPPED [3] tests/test_termui.py:397: Tests special character inputs using the msvcrt module.
+SKIPPED [2] tests/test_termui.py:412: Tests user-input using the msvcrt module.
+SKIPPED [2] tests/test_termui.py:569: Windows-specific editor paths
+SKIPPED [1] tests/test_testing.py:628: Windows-only test
+XFAIL tests/test_chain.py::test_group_chaining
+FAILED tests/test_feature_regex_param_type.py::test_default_returns_string - ...
+FAILED tests/test_feature_regex_param_type.py::test_fullmatch_not_search - At...
+FAILED tests/test_feature_regex_param_type.py::test_match_result - AttributeE...
+FAILED tests/test_feature_regex_param_type.py::test_groups_result - Attribute...
+FAILED tests/test_feature_regex_param_type.py::test_failure_message_mentions_pattern
+FAILED tests/test_feature_regex_param_type.py::test_flags_honoured - Attribut...
+FAILED tests/test_feature_regex_param_type.py::test_invalid_result_raises - I...
+FAILED tests/test_feature_regex_param_type.py::test_class_alias - ImportError...
+FAILED tests/test_feature_regex_param_type.py::test_option_integration_and_metavar
+FAILED tests/test_feature_regex_param_type.py::test_convert_type_untouched - ...
+10 failed, 2434 passed, 24 skipped, 1 xfailed in 16.33s
+

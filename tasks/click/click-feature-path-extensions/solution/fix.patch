@@ -1,0 +1,108 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..25a35a4 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1054,6 +1054,7 @@ class PathInfoDict(ParamTypeInfoDict):
+     writable: bool
+     readable: bool
+     allow_dash: bool
++    extensions: t.NotRequired[list[str]]
+ 
+ 
+ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+@@ -1078,6 +1079,12 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+     :param path_type: Convert the incoming path value to this type. If
+         ``None``, keep Python's default, which is ``str``. Useful to
+         convert to :class:`pathlib.Path`.
++    :param extensions: Only accept paths ending with one of these
++        suffixes, such as ``[".json", ".yaml"]``. Matching is case
++        insensitive, the leading dot is optional, and only the final
++        suffix is compared unless an entry has several parts, such as
++        ``.tar.gz``. Paths without an extension are rejected. The check
++        runs before the existence and type checks.
+ 
+     .. versionchanged:: 8.5.1
+         Reveal the actual type of the value as converted from raw input.
+@@ -1115,6 +1122,7 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+         allow_dash: bool = False,
+         path_type: type[_PathT_co] | None = None,
+         executable: bool = False,
++        extensions: cabc.Iterable[str] | None = None,
+     ) -> None:
+         self.exists = exists
+         self.file_okay = file_okay
+@@ -1125,6 +1133,16 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+         self.resolve_path = resolve_path
+         self.allow_dash = allow_dash
+         self.type: type[_PathT_co] | None = path_type
++        self.extensions: list[str] | None = None
++
++        if extensions is not None:
++            if isinstance(extensions, str):
++                extensions = [extensions]
++
++            self.extensions = [
++                e if e.startswith(".") else f".{e}"
++                for e in (e.lower() for e in extensions)
++            ]
+ 
+         if self.file_okay and not self.dir_okay:
+             self.name = _("file")
+@@ -1134,7 +1152,7 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+             self.name = _("path")
+ 
+     def to_info_dict(self) -> PathInfoDict:
+-        return {
++        info: PathInfoDict = {
+             "exists": self.exists,
+             "file_okay": self.file_okay,
+             "dir_okay": self.dir_okay,
+@@ -1144,6 +1162,25 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+             **super().to_info_dict(),
+         }
+ 
++        if self.extensions is not None:
++            info["extensions"] = self.extensions
++
++        return info
++
++    def _has_allowed_extension(self, value: str | os.PathLike[str]) -> bool:
++        assert self.extensions is not None
++        name = os.path.basename(os.fsdecode(value)).lower()
++        suffix = os.path.splitext(name)[1]
++
++        for ext in self.extensions:
++            if ext.count(".") > 1:
++                if len(name) > len(ext) and name.endswith(ext):
++                    return True
++            elif suffix == ext:
++                return True
++
++        return False
++
+     def coerce_path_result(self, value: str | os.PathLike[str]) -> _PathT_co:
+         path_type: type[t.Any] | None = self.type
+         rv: t.Any = value
+@@ -1170,6 +1207,22 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+         is_dash = self.file_okay and self.allow_dash and rv == dash
+ 
+         if not is_dash:
++            if self.extensions is not None and not self._has_allowed_extension(
++                value
++            ):
++                self.fail(
++                    _(
++                        "{name} {filename!r} must have one of the extensions:"
++                        " {extensions}."
++                    ).format(
++                        name=self.name.title(),
++                        filename=format_filename(value),
++                        extensions=", ".join(self.extensions),
++                    ),
++                    param,
++                    ctx,
++                )
++
+             if self.resolve_path:
+                 rv = os.path.realpath(rv)
+ 

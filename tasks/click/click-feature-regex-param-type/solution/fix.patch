@@ -1,0 +1,105 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..207e13b 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -63,6 +63,7 @@ from .types import INT as INT
+ from .types import IntRange as IntRange
+ from .types import ParamType as ParamType
+ from .types import Path as Path
++from .types import Regex as Regex
+ from .types import STRING as STRING
+ from .types import Tuple as Tuple
+ from .types import UNPROCESSED as UNPROCESSED
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..cbb9cd1 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,6 +4,7 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+@@ -907,6 +908,70 @@ class UUIDParameterType(ParamType[uuid.UUID]):
+         return "UUID"
+ 
+ 
++class RegexParamType(ParamType[t.Any]):
++    """Validates a string against a regular expression using
++    :func:`re.fullmatch`.
++
++    :param pattern: The regular expression, as a string or compiled pattern.
++    :param flags: Flags passed to :func:`re.compile`.
++    :param result: What to return on success. ``"string"`` returns the input,
++        ``"match"`` returns the :class:`re.Match`, ``"groups"`` returns
++        ``match.groups()``.
++    """
++
++    name = "regex"
++
++    def __init__(
++        self,
++        pattern: str | re.Pattern[str],
++        flags: int | re.RegexFlag = 0,
++        result: str = "string",
++    ) -> None:
++        if result not in ("string", "match", "groups"):
++            raise ValueError(
++                f"Invalid result {result!r}. Must be 'string', 'match' or 'groups'."
++            )
++
++        self.pattern = re.compile(pattern, flags)
++        self.result = result
++
++    def to_info_dict(self) -> dict[str, t.Any]:
++        return {
++            "pattern": self.pattern.pattern,
++            "flags": self.pattern.flags,
++            "result": self.result,
++            **super().to_info_dict(),
++        }
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> t.Any:
++        if isinstance(value, re.Match):
++            match = value
++        else:
++            match = self.pattern.fullmatch(value)
++
++        if match is None:
++            self.fail(
++                _("{value!r} does not match the pattern {pattern!r}.").format(
++                    value=value, pattern=self.pattern.pattern
++                ),
++                param,
++                ctx,
++            )
++
++        if self.result == "match":
++            return match
++
++        if self.result == "groups":
++            return match.groups()
++
++        return match.string
++
++    def __repr__(self) -> str:
++        return f"Regex({self.pattern.pattern!r})"
++
++
+ class FileInfoDict(ParamTypeInfoDict):
+     mode: str
+     encoding: str | None
+@@ -1426,6 +1491,9 @@ FLOAT: t.Final[FloatParamType] = FloatParamType()
+ #: also be selected by using ``bool`` as a type.
+ BOOL: t.Final[BoolParamType] = BoolParamType()
+ 
++#: A regular expression parameter. Instantiate with a pattern.
++Regex = RegexParamType
++
+ #: A UUID parameter.
+ UUID: t.Final[UUIDParameterType] = UUIDParameterType()
+ 

@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "evidence/harbor/oracle/click-feature-regex-param-type",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/click/click-feature-regex-param-type"
+        }
+    ]
+}

@@ -1,0 +1,80 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..7aabb02 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1047,6 +1047,7 @@ class Command:
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        aliases: cabc.Iterable[str] | None = None,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+@@ -1076,6 +1077,9 @@ class Command:
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++        #: alternative names the command can be invoked with when it is
++        #: registered on a :class:`Group`.
++        self.aliases: list[str] = list(aliases) if aliases else []
+ 
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+@@ -1808,6 +1812,25 @@ class Group(Command):
+         if name is None:
+             raise TypeError("Command has no name.")
+         _check_nested_chain(self, name, cmd, register=True)
++
++        # Replacing a command of the same name may reuse its aliases.
++        taken = {
++            alias
++            for key, other in self.commands.items()
++            if key != name
++            for alias in other.aliases
++        }
++        if name in taken:
++            raise ValueError(f"Command name {name!r} is already used as an alias.")
++
++        seen: set[str] = set()
++        for alias in cmd.aliases:
++            if alias == name or alias in self.commands or alias in taken:
++                raise ValueError(f"Alias {alias!r} conflicts with an existing command.")
++            if alias in seen:
++                raise ValueError(f"Alias {alias!r} is given more than once.")
++            seen.add(alias)
++
+         self.commands[name] = cmd
+ 
+     @t.overload
+@@ -1960,10 +1983,19 @@ class Group(Command):
+         """Given a context and a command name, this returns a :class:`Command`
+         object if it exists or returns ``None``.
+         """
+-        return self.commands.get(cmd_name)
++        cmd = self.commands.get(cmd_name)
++
++        if cmd is None:
++            for other in self.commands.values():
++                if cmd_name in other.aliases:
++                    return other
++
++        return cmd
+ 
+     def list_commands(self, ctx: Context) -> list[str]:
+-        """Returns a list of subcommand names in the order they should appear."""
++        """Returns a list of subcommand names in the order they should appear.
++        Aliases are not included.
++        """
+         return sorted(self.commands)
+ 
+     def collect_usage_pieces(self, ctx: Context) -> list[str]:
+@@ -1988,6 +2020,9 @@ class Group(Command):
+             if cmd.hidden:
+                 continue
+ 
++            if cmd.aliases:
++                subcommand = f"{subcommand} ({', '.join(cmd.aliases)})"
++
+             commands.append((subcommand, cmd))
+ 
+         # allow for 3 times the default spacing

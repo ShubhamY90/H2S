@@ -1,0 +1,114 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..d9582a7 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -20,6 +20,7 @@ from .decorators import command as command
+ from .decorators import confirmation_option as confirmation_option
+ from .decorators import custom_version_option as custom_version_option
+ from .decorators import group as group
++from .decorators import help_command as help_command
+ from .decorators import help_option as help_option
+ from .decorators import make_pass_decorator as make_pass_decorator
+ from .decorators import option as option
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..6ca0815 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -33,6 +33,7 @@ from .exceptions import NoSuchCommand
+ from .exceptions import UsageError
+ from .formatting import HelpFormatter
+ from .formatting import join_options
++from .globals import get_current_context
+ from .globals import pop_context
+ from .globals import push_context
+ from .parser import _OptionParser
+@@ -1810,6 +1811,48 @@ class Group(Command):
+         _check_nested_chain(self, name, cmd, register=True)
+         self.commands[name] = cmd
+ 
++    def add_help_command(self, hidden: bool = False) -> Command:
++        """Adds a ``help [COMMAND]...`` subcommand that prints the help of
++        the named subcommand, descending through nested groups. Without
++        arguments it prints the help of this group.
++
++        :param hidden: Hide the command from this group's listing.
++        :raises ValueError: If the group already has a ``help`` command.
++
++        .. versionadded:: 8.6
++        """
++        if "help" in self.commands:
++            raise ValueError("The group already has a 'help' command.")
++
++        def callback(names: tuple[str, ...]) -> None:
++            ctx = get_current_context().parent
++            assert ctx is not None
++            cmd: Command = ctx.command
++
++            for name in names:
++                sub = cmd.get_command(ctx, name) if isinstance(cmd, Group) else None
++
++                if sub is None:
++                    raise UsageError(
++                        _("No such command {name!r}.").format(name=name), ctx
++                    )
++
++                cmd = sub
++                ctx = Context(cmd, info_name=name, parent=ctx)
++
++            echo(ctx.get_help(), color=ctx.color)
++            ctx.exit()
++
++        help_cmd = Command(
++            "help",
++            params=[Argument(["names"], nargs=-1)],
++            callback=callback,
++            help=_("Show the help of a command."),
++            hidden=hidden,
++        )
++        self.add_command(help_cmd)
++        return help_cmd
++
+     @t.overload
+     def command(self, __func: t.Callable[..., t.Any]) -> Command: ...
+ 
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 0c7b6c4..42796a0 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -25,6 +25,36 @@ _AnyCallable = t.Callable[..., t.Any]
+ FC = t.TypeVar("FC", bound="_AnyCallable | Command")
+ 
+ 
++@t.overload
++def help_command(__group: Group) -> Group: ...
++
++
++@t.overload
++def help_command(*, hidden: bool = False) -> t.Callable[[Group], Group]: ...
++
++
++def help_command(
++    __group: Group | None = None, *, hidden: bool = False
++) -> Group | t.Callable[[Group], Group]:
++    """Adds a ``help [COMMAND]...`` subcommand to a group, see
++    :meth:`Group.add_help_command`. Can be used with or without
++    parentheses.
++
++    :param hidden: Hide the command from the group's listing.
++
++    .. versionadded:: 8.6
++    """
++
++    def decorator(group: Group) -> Group:
++        group.add_help_command(hidden=hidden)
++        return group
++
++    if __group is not None:
++        return decorator(__group)
++
++    return decorator
++
++
+ def pass_context(f: t.Callable[te.Concatenate[Context, P], R]) -> t.Callable[P, R]:
+     """Marks a callback as wanting to receive the current context
+     object as first argument.

@@ -1,0 +1,20 @@
+{
+ "reward": 0.0,
+ "f2p_total": 10,
+ "f2p_failed": [
+  "tests/test_feature_path_extensions.py::test_accepts_and_rejects_with_message",
+  "tests/test_feature_path_extensions.py::test_applies_when_exists_false_and_existing_file",
+  "tests/test_feature_path_extensions.py::test_case_insensitive",
+  "tests/test_feature_path_extensions.py::test_check_before_existence_and_type",
+  "tests/test_feature_path_extensions.py::test_in_command_and_pathlib",
+  "tests/test_feature_path_extensions.py::test_leading_dot_optional",
+  "tests/test_feature_path_extensions.py::test_multi_part_extension",
+  "tests/test_feature_path_extensions.py::test_no_extension_rejected",
+  "tests/test_feature_path_extensions.py::test_only_final_suffix",
+  "tests/test_feature_path_extensions.py::test_to_info_dict"
+ ],
+ "p2p_total": 2433,
+ "p2p_failed_count": 0,
+ "p2p_failed": [],
+ "pytest_exit": 1
+}

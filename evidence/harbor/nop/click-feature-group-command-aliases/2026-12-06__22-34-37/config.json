@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-06__22-34-37",
+    "jobs_dir": "evidence/harbor/nop/click-feature-group-command-aliases",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks/click/click-feature-group-command-aliases"
+        }
+    ]
+}

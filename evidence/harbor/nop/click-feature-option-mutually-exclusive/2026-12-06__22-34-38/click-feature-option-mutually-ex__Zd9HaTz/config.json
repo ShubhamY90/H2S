@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks/click/click-feature-option-mutually-exclusive"
+    },
+    "trial_name": "click-feature-option-mutually-ex__Zd9HaTz",
+    "trials_dir": "evidence/harbor/nop/click-feature-option-mutually-exclusive/2026-12-06__22-34-38",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "b2910ae2-e5fe-46e9-82d5-4586c94d50ac"
+}

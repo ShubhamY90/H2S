@@ -1,0 +1,104 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..10b1c1a 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1364,6 +1364,48 @@ class Command:
+             self.parse_args(ctx, args)
+         return ctx
+ 
++    def _check_mutually_exclusive(self, ctx: Context) -> None:
++        """Validate ``mutually_exclusive`` declarations of the options and fail
++        if two conflicting parameters were both given on the command line.
++        """
++        params = self.get_params(ctx)
++        by_name = {p.name: p for p in params if p.name is not None}
++
++        def label(param: Parameter) -> str:
++            if param.opts:
++                return max(param.opts, key=len)
++
++            return param.human_readable_name
++
++        for param in params:
++            if not isinstance(param, Option):
++                continue
++
++            for other_name in param.mutually_exclusive:
++                other = by_name.get(other_name)
++
++                if other is None:
++                    raise RuntimeError(
++                        f"Option {label(param)!r} is mutually exclusive with"
++                        f" {other_name!r}, which is not a parameter of the"
++                        f" command {self.name!r}."
++                    )
++
++                if ctx.resilient_parsing:
++                    continue
++
++                if (
++                    ctx.get_parameter_source(param.name) == ParameterSource.COMMANDLINE
++                    and ctx.get_parameter_source(other_name)
++                    == ParameterSource.COMMANDLINE
++                ):
++                    raise UsageError(
++                        _("Option {name} cannot be used with {other}.").format(
++                            name=label(param), other=label(other)
++                        ),
++                        ctx=ctx,
++                    )
++
+     def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+         if not args and self.no_args_is_help and not ctx.resilient_parsing:
+             raise NoArgsIsHelpError(ctx)
+@@ -1374,6 +1416,8 @@ class Command:
+         for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
++        self._check_mutually_exclusive(ctx)
++
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+         # the `UNSET` sentinel.
+         # Convert `UNSET` to `None` to ensure that the user doesn't see `UNSET`.
+@@ -2904,6 +2948,9 @@ class Option(Parameter):
+     :param show_envvar: Controls if an environment variable should be
+         shown on the help page and error messages.
+         Normally, environment variables are not shown.
++    :param mutually_exclusive: Names of other parameters that cannot be
++        given on the command line together with this option. The relation
++        is symmetric. Values from defaults or the environment are ignored.
+     :param prompt: If set to ``True`` or a non empty string then the
+         user will be prompted for input. If set to ``True`` the prompt
+         will be the option name capitalized. A deprecated option cannot be
+@@ -2999,6 +3046,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        mutually_exclusive: cabc.Sequence[str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3010,6 +3058,11 @@ class Option(Parameter):
+             **attrs,
+         )
+ 
++        if isinstance(mutually_exclusive, str):
++            mutually_exclusive = [mutually_exclusive]
++
++        self.mutually_exclusive: list[str] = list(mutually_exclusive or ())
++
+         # Phase 1: prompt-related attributes. ``_infer_flag_kind`` reads ``self.prompt``
+         # and ``self.prompt_required`` so this must run first.
+         if prompt is True:
+@@ -3217,6 +3270,11 @@ class Option(Parameter):
+             count=self.count,
+             hidden=self.hidden,
+         )
++
++        # Only listed when set, so existing info dicts are unchanged.
++        if self.mutually_exclusive:
++            info_dict["mutually_exclusive"] = list(self.mutually_exclusive)
++
+         return info_dict
+ 
+     def get_default(

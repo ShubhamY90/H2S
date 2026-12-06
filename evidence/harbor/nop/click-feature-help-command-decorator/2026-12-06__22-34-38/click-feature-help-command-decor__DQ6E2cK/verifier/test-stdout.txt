@@ -1,0 +1,58 @@
+{
+ "reward": 0.0,
+ "f2p_total": 9,
+ "f2p_failed": [
+  "tests/test_feature_help_command_decorator.py::test_add_twice_raises",
+  "tests/test_feature_help_command_decorator.py::test_decorator_bare_and_exported",
+  "tests/test_feature_help_command_decorator.py::test_existing_help_command_not_overridden",
+  "tests/test_feature_help_command_decorator.py::test_hidden",
+  "tests/test_feature_help_command_decorator.py::test_nested_path",
+  "tests/test_feature_help_command_decorator.py::test_no_args_prints_group_help",
+  "tests/test_feature_help_command_decorator.py::test_sub_matches_sub_help",
+  "tests/test_feature_help_command_decorator.py::test_unknown_name",
+  "tests/test_feature_help_command_decorator.py::test_unknown_nested_and_through_non_group"
+ ],
+ "p2p_total": 2433,
+ "p2p_failed_count": 0,
+ "p2p_failed": [],
+ "pytest_exit": 1
+}
+t_utils/test_style.py::test_styling_invalid_color[value9-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value11-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value11-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value9-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value13-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value13-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value12-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value14-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value15-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value14-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value15-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value16-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value16-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value17-fg]
+PASSED tests/test_utils/test_style.py::test_unstyle_exception_message
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[38:5:200mx y\x1b[0m-x y]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value17-bg]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[<0;1;1Mx y\x1b[<0;1;1m-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[?25lx y\x1b[?25h-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[x\x1b[3~y-xy]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[38:2:255:0:0mx y\x1b[0m-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[0 qx y-x y]
+SKIPPED [16] tests/test_termui.py:387: Tests user-input using the msvcrt module.
+SKIPPED [3] tests/test_termui.py:397: Tests special character inputs using the msvcrt module.
+SKIPPED [2] tests/test_termui.py:412: Tests user-input using the msvcrt module.
+SKIPPED [2] tests/test_termui.py:569: Windows-specific editor paths
+SKIPPED [1] tests/test_testing.py:628: Windows-only test
+XFAIL tests/test_chain.py::test_group_chaining
+FAILED tests/test_feature_help_command_decorator.py::test_decorator_bare_and_exported
+FAILED tests/test_feature_help_command_decorator.py::test_no_args_prints_group_help
+FAILED tests/test_feature_help_command_decorator.py::test_sub_matches_sub_help
+FAILED tests/test_feature_help_command_decorator.py::test_nested_path - Attri...
+FAILED tests/test_feature_help_command_decorator.py::test_unknown_name - Attr...
+FAILED tests/test_feature_help_command_decorator.py::test_unknown_nested_and_through_non_group
+FAILED tests/test_feature_help_command_decorator.py::test_hidden - AttributeE...
+FAILED tests/test_feature_help_command_decorator.py::test_existing_help_command_not_overridden
+FAILED tests/test_feature_help_command_decorator.py::test_add_twice_raises - ...
+9 failed, 2434 passed, 24 skipped, 1 xfailed in 16.80s
+

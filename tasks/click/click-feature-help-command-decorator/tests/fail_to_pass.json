@@ -1,0 +1,11 @@
+[
+ "tests/test_feature_help_command_decorator.py::test_add_twice_raises",
+ "tests/test_feature_help_command_decorator.py::test_decorator_bare_and_exported",
+ "tests/test_feature_help_command_decorator.py::test_existing_help_command_not_overridden",
+ "tests/test_feature_help_command_decorator.py::test_hidden",
+ "tests/test_feature_help_command_decorator.py::test_nested_path",
+ "tests/test_feature_help_command_decorator.py::test_no_args_prints_group_help",
+ "tests/test_feature_help_command_decorator.py::test_sub_matches_sub_help",
+ "tests/test_feature_help_command_decorator.py::test_unknown_name",
+ "tests/test_feature_help_command_decorator.py::test_unknown_nested_and_through_non_group"
+]

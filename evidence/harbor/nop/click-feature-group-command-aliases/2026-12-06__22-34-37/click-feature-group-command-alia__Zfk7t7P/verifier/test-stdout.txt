@@ -1,0 +1,59 @@
+{
+ "reward": 0.0,
+ "f2p_total": 10,
+ "f2p_failed": [
+  "tests/test_feature_group_command_aliases.py::test_alias_collides_with_alias_and_name_with_alias",
+  "tests/test_feature_group_command_aliases.py::test_alias_collides_with_command_name",
+  "tests/test_feature_group_command_aliases.py::test_aliases_attribute",
+  "tests/test_feature_group_command_aliases.py::test_chain_mode_alias",
+  "tests/test_feature_group_command_aliases.py::test_duplicate_alias_within_command",
+  "tests/test_feature_group_command_aliases.py::test_get_command_resolves_aliases",
+  "tests/test_feature_group_command_aliases.py::test_help_shows_aliases",
+  "tests/test_feature_group_command_aliases.py::test_invoke_by_alias_reports_typed_name",
+  "tests/test_feature_group_command_aliases.py::test_list_commands_primary_only",
+  "tests/test_feature_group_command_aliases.py::test_no_aliases_unchanged"
+ ],
+ "p2p_total": 2433,
+ "p2p_failed_count": 0,
+ "p2p_failed": [],
+ "pytest_exit": 1
+}
+::test_styling_invalid_color[value12-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value11-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value12-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value13-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value13-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value14-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value11-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value14-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value15-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value16-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value16-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value15-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value17-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value17-fg]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[?25lx y\x1b[?25h-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_exception_message
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[0 qx y-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[38:2:255:0:0mx y\x1b[0m-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[x\x1b[3~y-xy]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[<0;1;1Mx y\x1b[<0;1;1m-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[38:5:200mx y\x1b[0m-x y]
+SKIPPED [16] tests/test_termui.py:387: Tests user-input using the msvcrt module.
+SKIPPED [3] tests/test_termui.py:397: Tests special character inputs using the msvcrt module.
+SKIPPED [2] tests/test_termui.py:412: Tests user-input using the msvcrt module.
+SKIPPED [2] tests/test_termui.py:569: Windows-specific editor paths
+SKIPPED [1] tests/test_testing.py:628: Windows-only test
+XFAIL tests/test_chain.py::test_group_chaining
+FAILED tests/test_feature_group_command_aliases.py::test_aliases_attribute - ...
+FAILED tests/test_feature_group_command_aliases.py::test_get_command_resolves_aliases
+FAILED tests/test_feature_group_command_aliases.py::test_list_commands_primary_only
+FAILED tests/test_feature_group_command_aliases.py::test_help_shows_aliases
+FAILED tests/test_feature_group_command_aliases.py::test_alias_collides_with_command_name
+FAILED tests/test_feature_group_command_aliases.py::test_alias_collides_with_alias_and_name_with_alias
+FAILED tests/test_feature_group_command_aliases.py::test_duplicate_alias_within_command
+FAILED tests/test_feature_group_command_aliases.py::test_invoke_by_alias_reports_typed_name
+FAILED tests/test_feature_group_command_aliases.py::test_chain_mode_alias - T...
+FAILED tests/test_feature_group_command_aliases.py::test_no_aliases_unchanged
+10 failed, 2434 passed, 24 skipped, 1 xfailed in 16.67s
+

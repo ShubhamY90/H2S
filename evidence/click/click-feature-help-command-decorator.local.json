@@ -1,0 +1,51 @@
+{
+ "id": "click-feature-help-command-decorator",
+ "repo": "click",
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "checks": {
+  "A_baseline_regressions_pass": {
+   "pass": true,
+   "f2p_unexpected": [],
+   "p2p_unexpected": [],
+   "f2p_expected": "fail"
+  },
+  "B_new_tests_fail_on_baseline": {
+   "pass": true,
+   "f2p_unexpected": [],
+   "p2p_unexpected": [],
+   "f2p_expected": "fail"
+  },
+  "C_reference_makes_all_pass": {
+   "pass": true,
+   "f2p_unexpected": [],
+   "p2p_unexpected": [],
+   "f2p_expected": "pass"
+  },
+  "C2_deterministic_rerun": {
+   "pass": true
+  },
+  "D_removing_feature_fails_again": {
+   "pass": true,
+   "f2p_unexpected": [],
+   "p2p_unexpected": [],
+   "f2p_expected": "fail"
+  }
+ },
+ "problems": [],
+ "mutation": {
+  "mutants": 12,
+  "killed": 11,
+  "score": 0.917,
+  "survivors": [
+   {
+    "file": "src/click/core.py",
+    "line": 1854,
+    "op": "return:none"
+   }
+  ]
+ },
+ "valid": true,
+ "f2p": 9,
+ "p2p_count": 2433,
+ "validated_at": "2026-12-06T22:23:21"
+}

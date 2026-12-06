@@ -1,0 +1,60 @@
+{
+ "reward": 0.0,
+ "f2p_total": 10,
+ "f2p_failed": [
+  "tests/test_feature_format_table.py::test_align_right_center_left",
+  "tests/test_feature_format_table.py::test_ansi_ignored_in_width",
+  "tests/test_feature_format_table.py::test_basic_widths",
+  "tests/test_feature_format_table.py::test_center_odd_padding_extra_on_right",
+  "tests/test_feature_format_table.py::test_echo_table",
+  "tests/test_feature_format_table.py::test_empty_and_trailing_whitespace",
+  "tests/test_feature_format_table.py::test_headers_and_separator",
+  "tests/test_feature_format_table.py::test_invalid_align",
+  "tests/test_feature_format_table.py::test_mismatched_rows_raise",
+  "tests/test_feature_format_table.py::test_wide_text"
+ ],
+ "p2p_total": 2433,
+ "p2p_failed_count": 0,
+ "p2p_failed": [],
+ "pytest_exit": 1
+}
+lor[value13-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[False-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value13-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value10-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value12-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value12-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value14-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value14-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value11-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value15-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value16-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value16-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value15-bg]
+PASSED tests/test_utils/test_style.py::test_unstyle_exception_message
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value17-bg]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[<0;1;1Mx y\x1b[<0;1;1m-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[?25lx y\x1b[?25h-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[38:5:200mx y\x1b[0m-x y]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value17-fg]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[0 qx y-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[38:2:255:0:0mx y\x1b[0m-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[x\x1b[3~y-xy]
+SKIPPED [16] tests/test_termui.py:387: Tests user-input using the msvcrt module.
+SKIPPED [3] tests/test_termui.py:397: Tests special character inputs using the msvcrt module.
+SKIPPED [2] tests/test_termui.py:412: Tests user-input using the msvcrt module.
+SKIPPED [2] tests/test_termui.py:569: Windows-specific editor paths
+SKIPPED [1] tests/test_testing.py:628: Windows-only test
+XFAIL tests/test_chain.py::test_group_chaining
+FAILED tests/test_feature_format_table.py::test_basic_widths - AttributeError...
+FAILED tests/test_feature_format_table.py::test_headers_and_separator - Attri...
+FAILED tests/test_feature_format_table.py::test_align_right_center_left - Att...
+FAILED tests/test_feature_format_table.py::test_center_odd_padding_extra_on_right
+FAILED tests/test_feature_format_table.py::test_invalid_align - AttributeErro...
+FAILED tests/test_feature_format_table.py::test_ansi_ignored_in_width - Attri...
+FAILED tests/test_feature_format_table.py::test_wide_text - AttributeError: f...
+FAILED tests/test_feature_format_table.py::test_mismatched_rows_raise - Attri...
+FAILED tests/test_feature_format_table.py::test_empty_and_trailing_whitespace
+FAILED tests/test_feature_format_table.py::test_echo_table - AttributeError: ...
+10 failed, 2434 passed, 24 skipped, 1 xfailed in 15.10s
+

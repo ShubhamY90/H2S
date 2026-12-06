@@ -1,0 +1,47 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "innodata-hackathon/click-feature-option-mutually-exclusive"
+version = "1.0.0"
+description = "Mutually exclusive options"
+authors = []
+keywords = ["click", "new-feature", "task-factory"]
+
+[metadata]
+repo = "click"
+repo_url = "https://github.com/pallets/click"
+license = "BSD-3-Clause"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+kind = "new-feature"
+category = "software-engineering"
+difficulty = "medium"
+area = "core.Option"
+mutation_score = 0.917
+fail_to_pass = 9
+pass_to_pass = 2433
+generator = "claude-code-cli (headless)"
+operator = ""
+ai_generated_reference = true
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "shared"
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 4
+memory_mb = 4096
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

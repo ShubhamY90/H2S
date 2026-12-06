@@ -1,0 +1,14 @@
+[
+ "tests/test_feature_count_option_max.py::test_clamp",
+ "tests/test_feature_count_option_max.py::test_clamp_not_applied_below_limit",
+ "tests/test_feature_count_option_max.py::test_default_unchanged",
+ "tests/test_feature_count_option_max.py::test_exceeding_limit_fails[args0]",
+ "tests/test_feature_count_option_max.py::test_exceeding_limit_fails[args1]",
+ "tests/test_feature_count_option_max.py::test_max_count_below_one[-1]",
+ "tests/test_feature_count_option_max.py::test_max_count_below_one[0]",
+ "tests/test_feature_count_option_max.py::test_max_count_on_non_count_option",
+ "tests/test_feature_count_option_max.py::test_max_count_one_boundary",
+ "tests/test_feature_count_option_max.py::test_within_limit[args0-0]",
+ "tests/test_feature_count_option_max.py::test_within_limit[args1-1]",
+ "tests/test_feature_count_option_max.py::test_within_limit[args2-3]"
+]
