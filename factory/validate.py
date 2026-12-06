@@ -67,45 +67,7 @@ def mutation_test(adapter: Adapter, wd, spec: TaskSpec, limit: int = 30, seed: i
     return {"mutants": n, "killed": killed, "score": round(killed / n, 3) if n else None, "survivors": survived}
 
 
-def validate_bugfix(adapter: Adapter, spec: TaskSpec, log=print, save=True) -> dict:
-    """Matrix for mined bug-fix tasks (the starting state carries a setup patch):
-       A baseline green | B start state: f2p FAIL, p2p PASS | C + reference patch: all PASS |
-       D reference patch removed again: f2p FAIL."""
-    wd = adapter.checkout_copy(spec.base_commit, WORK / adapter.name / f"val-{spec.id}")
-    res = {"id": spec.id, "repo": spec.repo, "base_commit": spec.base_commit, "checks": {}, "problems": []}
-
-    def stage(name, st, f2p_pass, p2p_pass):
-        b1 = [t for t in spec.f2p if (st.get(t) == "PASSED") != f2p_pass]
-        b2 = [t for t in spec.p2p if (st.get(t) == "PASSED") != p2p_pass]
-        res["checks"][name] = {"pass": not b1 and not b2, "f2p_unexpected": b1[:8], "p2p_unexpected": b2[:8],
-                               "f2p_expected": "pass" if f2p_pass else "fail"}
-        log(f"  {name}: {'ok' if not b1 and not b2 else 'FAIL'}")
-
-    st, _ = adapter.run_tests(wd)
-    stage("A_baseline_suite_green", st, True, True)
-    adapter.apply_patch(wd, spec.setup_patch)
-    st, _ = adapter.run_tests(wd)
-    stage("B_start_state_fails", st, False, True)
-    adapter.apply_patch(wd, spec.solution_patch)
-    st, _ = adapter.run_tests(wd)
-    stage("C_reference_passes", st, True, True)
-    adapter.apply_patch(wd, spec.solution_patch, reverse=True)
-    st, _ = adapter.run_tests(wd)
-    stage("D_removing_fix_fails_again", st, False, True)
-    res["valid"] = all(c["pass"] for c in res["checks"].values())
-    res["f2p"], res["p2p_count"] = len(spec.f2p), len(spec.p2p)
-    res["validated_at"] = time.strftime("%Y-%m-%dT%H:%M:%S")
-    if save:
-        out_dir = ROOT / "evidence" / spec.repo
-        out_dir.mkdir(parents=True, exist_ok=True)
-        (out_dir / f"{spec.id}.local.json").write_text(json.dumps(res, indent=1))
-    shutil.rmtree(wd, ignore_errors=True)
-    return res
-
-
 def validate(adapter: Adapter, spec: TaskSpec, log=print, mutation=True, save=True) -> dict:
-    if spec.setup_patch:
-        return validate_bugfix(adapter, spec, log, save)
     wd = adapter.checkout_copy(spec.base_commit, WORK / adapter.name / f"val-{spec.id}")
     res = {"id": spec.id, "repo": spec.repo, "base_commit": spec.base_commit, "checks": {}, "problems": []}
     bad = lambda st, ids, want_pass: [t for t in ids if (st.get(t) == "PASSED") != want_pass]

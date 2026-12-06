@@ -1,4 +1,4 @@
-"""python -m factory <command>  —  mine | build | validate | all"""
+"""python -m factory <command>  —  generate | build | validate"""
 from __future__ import annotations
 
 import argparse
@@ -24,13 +24,6 @@ def main(argv=None):
     m.add_argument("--base", required=True, help="40-char baseline commit (release tag recommended)")
     m.add_argument("--tasks", type=int, default=6)
     m.add_argument("--jobs", type=int, default=3)
-    mi = sub.add_parser("mine", help="mine bug-fix specs by mutation + test screening -> specs/")
-    mi.add_argument("--repo", required=True)
-    mi.add_argument("--base", help="baseline commit (default: repo HEAD)")
-    mi.add_argument("--candidates", type=int, default=150)
-    mi.add_argument("--max-tasks", type=int, default=15)
-    mi.add_argument("--seed", type=int, default=1)
-    mi.add_argument("--jobs", type=int, default=3)
     b = sub.add_parser("build", help="turn specs into Harbor task packages")
     b.add_argument("--repo", required=True)
     v = sub.add_parser("validate", help="run the local validation matrix")
@@ -45,11 +38,6 @@ def main(argv=None):
         specs = generate(ad, a.base, a.tasks, a.jobs)
         for s in specs:
             print("spec", s.id, len(s.f2p), "feature tests", s.meta.get("mutation"))
-    elif a.cmd == "mine":
-        from .mine import mine
-        base = a.base or adapters.sh(["git", "rev-parse", "HEAD"], cwd=ad.ensure_clone()).stdout.strip()
-        for s in mine(ad, base, a.candidates, a.seed, a.max_tasks, a.jobs):
-            print("spec", s.save(ROOT / "specs" / a.repo).name, s.meta["operator"], len(s.f2p), "f2p")
     elif a.cmd == "build":
         from .package import write_package
         for s in load_specs(a.repo):

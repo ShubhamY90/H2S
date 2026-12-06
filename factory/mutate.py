@@ -1,8 +1,5 @@
-"""Semantic mutation operators (Python). Each Mutation is a small, local, behaviour-changing edit.
-
-A mutant that the repo's own tests catch becomes a bug-fix task: the mutated file is the starting
-state, the inverse edit is the reference solution, and the tests that flip are the verifier.
-"""
+"""Semantic mutation operators (Python), used by mutation testing: the validator mutates the lines a
+reference patch adds and requires the task's tests to catch the mutants."""
 from __future__ import annotations
 
 import ast
